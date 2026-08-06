@@ -5,16 +5,18 @@ import { usePathname } from "next/navigation";
 
 export default function NavLink({ 
     href, 
-    children 
+    children,
+    onClick
 }: {
     href: string,
-    children: string
+    children: string,
+    onClick?: () => void;
 }) {
     const pathname = usePathname();
     const isActive = pathname.startsWith(href);
 
     return (
-        <Link href={href} className="group relative inline-block">
+        <Link href={href} onClick={onClick} className="group relative inline-block">
             {isActive ? (
                 <span className="font-web-title text-accent">{children}</span>
             ) : (

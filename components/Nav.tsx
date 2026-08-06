@@ -44,9 +44,9 @@ export default function Nav() {
                     className="md:hidden inset-0 z-50"
                 >
                     <nav className="flex flex-col items-center gap-2 text-2xl pt-4">
-                        <NavLink href="/about">about</NavLink>
-                        <NavLink href="/portfolio">portfolio</NavLink>
-                        <NavLink href="/contact">contact</NavLink>
+                        <NavLink href="/about" onClick={() => setOpen(false)}>about</NavLink>
+                        <NavLink href="/portfolio" onClick={() => setOpen(false)}>portfolio</NavLink>
+                        <NavLink href="/contact" onClick={() => setOpen(false)}>contact</NavLink>
                     </nav>
                 </div>
             )}
