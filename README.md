@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# carbs — portfolio
 
-## Getting Started
+Personal portfolio site for Carson Duffy: installation art, kinetic and interactive work, creative software, and hardware/3D-modeling projects. Built with Next.js (App Router), TypeScript, Tailwind CSS 4, and MDX case studies.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build + type check
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/                  routes: /, /about, /contact, /portfolio, /portfolio/[slug]
+components/           Nav, Footer, ProjectGrid/Card, MDX element + media components
+content/projects/     MDX case studies (files starting with _ are drafts)
+lib/projects.ts       loads/sorts MDX, auto-groups consecutive images into rows/galleries
+public/images/projects/<slug>/   project media
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a project
 
-## Learn More
+1. Create `content/projects/<slug>.mdx` with frontmatter:
 
-To learn more about Next.js, take a look at the following resources:
+   ```mdx
+   ---
+   title: "Project Title"
+   slug: "project-title"
+   date: 07.19.25        # MM.DD.YY
+   tags: ["laser cutting", "kinetic art"]
+   summary: "One-line description"
+   ---
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Put media in `public/images/projects/<slug>/`, including `cover-portrait.jpg` and `cover-landscape.jpg` for the portfolio card.
+3. Reference images with `![alt](/images/projects/<slug>/file.jpg "optional caption")`. Consecutive images are grouped automatically (2–4 side by side, 5+ as a scrolling gallery). `<Instagram url="…" />` and `<YouTube … />` embeds are available.
+4. Prefix the filename with `_` to keep it as an unpublished draft.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+Hosted on [Vercel](https://vercel.com).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Working with AI tools
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project context and conventions for coding agents live in [`AGENTS.md`](AGENTS.md) (imported by `CLAUDE.md`).
